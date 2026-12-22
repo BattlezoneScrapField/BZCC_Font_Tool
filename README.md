@@ -1,52 +1,95 @@
 <div align="center">
 
+<img src="assets/icon.png" width="96" height="96" alt="">
+
 # BZCC Font Tool
 
-**Build and tune replacement fonts for Battlezone: Combat Commander from a Windows GUI.**
+**Any Windows font in Battlezone: Combat Commander, with one click.**
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyQt5](https://img.shields.io/badge/UI-PyQt5-41CD52?style=flat-square)
-![Game](https://img.shields.io/badge/game-BZCC-D4B86A?style=flat-square)
+[![Build](https://github.com/vacterro/BZCC_Font_Tool/actions/workflows/release.yml/badge.svg)](https://github.com/vacterro/BZCC_Font_Tool/actions/workflows/release.yml)
 
-<img width="1000" alt="BZCC Font Tool interface" src="https://github.com/user-attachments/assets/6218a89a-7773-4f12-8350-a8ddb06a0043" />
+### [Download BZCC_Font_Tool.exe](https://github.com/vacterro/BZCC_Font_Tool/releases/latest/download/BZCC_Font_Tool.exe)
+
+Windows 10 and 11, 64-bit. One file, nothing to install.
+
+![The window: a list of fonts, a preview and one main button](assets/window-en.png)
 
 </div>
 
-## What it does
+## How to use it
 
-BZCC Font Tool turns a desktop font into a Battlezone-compatible font asset while exposing the rendering controls that usually require repetitive trial and error.
+1. Start `BZCC_Font_Tool.exe` and choose a font. Type to search, arrows go through the list.
+2. Press **Put it into the game**.
+3. Start the game again.
 
-The tool can render the game character set from a selected font and lets you adjust pixel size, anti-aliasing, stroke, sharpening, contrast, brightness, color, size offset, and letter spacing before export.
+**Take it out** brings the game's own fonts back.
 
-## Quick start
+Windows may warn about an unknown publisher the first time, because the file has no paid
+certificate: **More info → Run anyway**.
 
-Requirements: **Windows**, **Python 3**, PyQt5, FreeType bindings, and Pillow.
+## What you see is what you get
+
+The preview is drawn from the finished font, by the rules of the game. Set **HUD scale**
+as in the options of the game, and press **Game's own** to see the same text in the
+original font.
+
+Every font is made as high as the game's own letters and stands on the same line, so
+nothing has to be tuned. If you want to:
+
+| | |
+| --- | --- |
+| **Size** | 100 % is the size of the game's own letters |
+| **Spacing** | pixels between letters |
+| **Thicker** | adds pixels around the strokes |
+| **Smooth**, **Sharpen**, **Contrast** | grey edges instead of hard pixels, and how hard they are |
+| **Brightness** | less makes the letters darker |
+
+A click on a number sets the usual value again, and the mouse wheel turns it. A wide font
+may not fit the longest labels of the game: the window says how wide it is.
+
+A font that is not installed can be opened with the button or dropped on the window.
+
+![Messages and weapons of the game in a new font](assets/in-game.png)
+
+## Is it safe
+
+The files of the game are never changed. The fonts go into a folder of their own,
+`Documents\My Games\Battlezone Combat Commander\addon\BZCC Font Tool`, which the game reads
+first. It is only looks: maps, saves and multiplayer do not change.
+
+If another folder in `addon` already has fonts with the same names, the program says which
+one and does nothing, because the game does not take a name twice.
+
+[VRV](https://bz.shatai.ee/vrv/) has a font page of its own in the game and does not need
+this program.
+
+## For authors of mods
+
+**Into a mod…** takes a folder and draws every font file in it anew, under the same name.
+A file `myfont_16.bmf` gets the size of the game's `bgmm_16.bmf`. The old files are copied
+first, and **Put the old ones back** returns them.
+
+## Building it
+
+Needs [Rust](https://rustup.rs) and the C++ build tools of Visual Studio.
 
 ```powershell
-pip install PyQt5 freetype-py Pillow
-python bz2_font_tool.py
+./build.ps1        # makes BZCC_Font_Tool.exe
+cargo test
 ```
 
-The application stores UI preferences through Qt settings, so the working setup survives between sessions.
+To release: write the new version into `Cargo.toml` and `CHANGELOG.md`, and push to `main`.
+The program is built, tested and released by itself.
 
-## Highlights
+| Path | |
+| --- | --- |
+| `src/face.rs` | the font files of the game, read and written |
+| `src/render.rs` | a Windows font turned into one of the game |
+| `src/stock.rs` | sizes of the game's own fonts |
+| `src/game.rs` | into the game and out again |
+| `src/ui/` | the window |
 
-- visual font selection and preview;
-- game-oriented bitmap rendering for character codes 1–255;
-- anti-aliased or monochrome rendering;
-- adjustable stroke, size offset, and letter spacing;
-- brightness, contrast, sharpening, and color controls;
-- safe font-name sanitization for generated output;
-- one-file Python application that is easy to inspect and modify.
-
-## Repository
-
-| Path | Purpose |
-|---|---|
-| `bz2_font_tool.py` | complete application and rendering pipeline |
-| `README.md` | project overview and usage |
-| `SUPPORT.md` | optional support methods |
-
+It contains FreeType and Rust libraries: [third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Project network
 
